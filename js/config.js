@@ -1,7 +1,8 @@
 const protocol = window.location.protocol === "https:" ? "https:" : "http:";
+const isLocalStaticDev = window.location.port === "5500" || window.location.port === "5501";
 // To use another API address, add <meta name="dormfix-api" content="https://api.example.com"> to the pages.
 const apiOrigin = document.querySelector('meta[name="dormfix-api"]')?.content
-  || `${protocol}//${window.location.hostname}:3000`;
+  || (isLocalStaticDev ? `${protocol}//${window.location.hostname}:3000` : window.location.origin);
 
 export const APP_BASE_PATH = new URL("../", import.meta.url).pathname;
 export const API_ORIGIN = apiOrigin;

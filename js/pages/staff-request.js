@@ -329,7 +329,42 @@ async function renderRequest(request) {
   await renderRequestPhotos(document.querySelector("#request-photos"), request.photos);
 
   managerActions.hidden = currentUser.role !== "manager";
-  document.querySelector("#assign-form").hidden = request.status === "Done";
+  const isDone = request.status === "Done";
+  const assignedTech = request.technician ? withProfile(request.technician) : null;
+  const summaryBox = document.querySelector("#assigned-summary");
+  const assignButton = document.querySelector("#assign-button");
+  const cancelEditButton = document.querySelector("#cancel-assign-edit");
+  const techLabel = document.querySelector("#technician-label");
+
+  if (summaryBox) {
+    if (!isDone && assignedTech) {
+      const body = document.querySelector("#assigned-summary-body");
+      body.replaceChildren();
+      const copy = textElement("div", "assigned-summary-copy", "");
+      const nameEl = textElement("strong", "", assignedTech.name);
+      nameEl.dataset.userContent = "true";
+      copy.append(nameEl);
+      if (assignedTech.phoneNumber) {
+        copy.append(textElement("small", "", assignedTech.phoneNumber));
+      }
+      body.append(createAvatar(assignedTech), copy);
+      document.querySelector("#assigned-summary-time").textContent = formatDate(request.estimatedTime);
+      summaryBox.hidden = false;
+      assignForm.hidden = true;
+      assignButton.textContent = "Update assignment";
+      techLabel.textContent = "Change technician";
+      if (cancelEditButton) cancelEditButton.hidden = false;
+    } else {
+      summaryBox.hidden = true;
+      assignForm.hidden = isDone;
+      assignButton.textContent = "Assign work";
+      techLabel.textContent = "Choose a technician";
+      if (cancelEditButton) cancelEditButton.hidden = true;
+    }
+  } else {
+    assignForm.hidden = isDone;
+  }
+
   document.querySelector("#estimated-time").value = toLocalDateTime(request.estimatedTime);
   document.querySelector("#priority-normal").setAttribute(
     "aria-pressed",
@@ -462,8 +497,19 @@ document.querySelector("#confirm-assign-button").addEventListener("click", (even
   );
 });
 
+document.querySelector("#edit-assign-button")?.addEventListener("click", () => {
+  document.querySelector("#assigned-summary").hidden = true;
+  assignForm.hidden = false;
+});
+
+document.querySelector("#cancel-assign-edit")?.addEventListener("click", () => {
+  assignForm.hidden = true;
+  document.querySelector("#assigned-summary").hidden = false;
+});
+
 document.querySelectorAll("[data-when]").forEach((button) => {
   button.addEventListener("click", () => {
+    document.querySelectorAll("[data-when]").forEach((b) => b.classList.toggle("is-active", b === button));
     const when = new Date();
     if (button.dataset.when === "hour") {
       when.setHours(when.getHours() + 1);

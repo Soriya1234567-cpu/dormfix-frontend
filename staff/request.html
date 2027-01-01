@@ -11,11 +11,11 @@
     <script>(function(){try{var raw=localStorage.getItem("dormfix.user");if(!raw){return;}var u=JSON.parse(raw);if(!u){return;}var k="dormfix.theme.account."+(u.dormSlug||u.dormId||"platform")+"."+(u.role||"user")+"."+(u.id!=null?String(u.id):String(u.login||u.email||u.name||"default").toLowerCase());var m=localStorage.getItem(k)||"light";var r=m==="system"?(matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):(m==="dark"?"dark":"light");document.documentElement.dataset.themeMode=m;document.documentElement.dataset.theme=r;}catch(e){}})();</script>
     <link rel="stylesheet" href="../css/tokens.css?v=27">
     <link rel="stylesheet" href="../css/components.css?v=27">
-    <link rel="stylesheet" href="../css/pages.css?v=27">
+    <link rel="stylesheet" href="../css/pages.css?v=28">
     <link rel="icon" type="image/svg+xml" href="../assets/dormfix-logo.svg">
     <script type="module" src="../js/theme-manager.js?v=25"></script>
     <script type="module" src="../js/page-loader.js?v=25"></script>
-    <script type="module" src="../js/pages/staff-request.js?v=27"></script>
+    <script type="module" src="../js/pages/staff-request.js?v=28"></script>
     <script type="module" src="../js/ux.js?v=25"></script>
     <script type="module" src="../js/effects.js?v=25"></script>
     <script type="module" src="../js/app-shell.js?v=25"></script>
@@ -123,6 +123,18 @@
                     <button id="priority-urgent" class="button button-secondary" type="button">Urgent</button>
                   </div>
                 </div>
+                <div id="assigned-summary" class="assigned-summary" hidden>
+                  <div class="assigned-summary-top">
+                    <span class="action-label">Assigned technician</span>
+                    <span class="assigned-pill">Assigned</span>
+                  </div>
+                  <div id="assigned-summary-body" class="assigned-summary-body"></div>
+                  <div class="assigned-summary-meta">
+                    <span>Planned arrival</span>
+                    <strong id="assigned-summary-time">Not set</strong>
+                  </div>
+                  <button id="edit-assign-button" class="button button-secondary assigned-edit-btn" type="button">Change assignment</button>
+                </div>
                 <form id="assign-form" class="action-form">
                   <div class="action-field">
                     <span class="action-label" id="technician-label">Choose a technician</span>
@@ -136,7 +148,10 @@
                     <div class="chips"><button class="chip" type="button" data-when="hour">In 1 hour</button><button class="chip" type="button" data-when="afternoon">This afternoon</button><button class="chip" type="button" data-when="tomorrow">Tomorrow 9:00</button></div>
                     <input id="estimated-time" name="estimatedTime" type="datetime-local" required>
                   </div>
-                  <button id="assign-button" class="button button-primary" type="submit">Assign work</button>
+                  <div class="assign-form-actions">
+                    <button id="cancel-assign-edit" class="button button-secondary" type="button" hidden>Cancel</button>
+                    <button id="assign-button" class="button button-primary" type="submit">Assign work</button>
+                  </div>
                 </form>
               </section>
 

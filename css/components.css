@@ -2041,6 +2041,8 @@ dialog.confirm-dialog > form {
 .person-avatar.staff-card-avatar {
   width: 28px;
   height: 28px;
+  min-width: 28px;
+  aspect-ratio: 1 / 1;
   font-size: 12px;
   flex-shrink: 0;
 }

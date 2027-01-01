@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en" class="df-loading-lock">
   <head>
     <meta charset="utf-8">
@@ -9,9 +9,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kantumruy+Pro:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <script>(function(){try{var raw=localStorage.getItem("dormfix.user");if(!raw){return;}var u=JSON.parse(raw);if(!u){return;}var k="dormfix.theme.account."+(u.dormSlug||u.dormId||"platform")+"."+(u.role||"user")+"."+(u.id!=null?String(u.id):String(u.login||u.email||u.name||"default").toLowerCase());var m=localStorage.getItem(k)||"light";var r=m==="system"?(matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):(m==="dark"?"dark":"light");document.documentElement.dataset.themeMode=m;document.documentElement.dataset.theme=r;}catch(e){}})();</script>
-    <link rel="stylesheet" href="./css/tokens.css?v=27">
-    <link rel="stylesheet" href="./css/components.css?v=27">
-    <link rel="stylesheet" href="./css/pages.css?v=27">
+    <link rel="stylesheet" href="./css/tokens.css?v=28">
+    <link rel="stylesheet" href="./css/components.css?v=28">
+    <link rel="stylesheet" href="./css/pages.css?v=28">
     <link rel="icon" type="image/svg+xml" href="./assets/dormfix-logo.svg">
     <script type="module" src="./js/theme-manager.js?v=25"></script>
     <script type="module" src="./js/page-loader.js?v=25"></script>
@@ -65,7 +65,7 @@
             <div id="plan-options"></div>
             <label id="trial-plan-option" class="trial-plan-option">
               <input type="radio" name="planCode" value="free_trial" checked>
-              <span><strong>Free trial</strong><small>14 days Â· up to 20 residents and 2 maintenance staff</small></span>
+              <span><strong>Free trial</strong><small>14 days · up to 20 residents and 2 maintenance staff</small></span>
             </label>
             <p id="plan-period-help" class="form-help">No card or payment is required. Paid plans use manual KHQR receipt approval.</p>
             <p id="step-one-error" class="field-error" aria-live="polite"></p>
@@ -123,7 +123,7 @@
               <div><dt>Login name</dt><dd id="summary-login"></dd></div>
               <div><dt>Email</dt><dd id="summary-email"></dd></div>
               <div><dt>Dorm</dt><dd id="summary-dorm"></dd></div>
-              <div><dt>Today</dt><dd id="summary-today">$0 Â· no payment required</dd></div>
+              <div><dt>Today</dt><dd id="summary-today">$0 · no payment required</dd></div>
               <div><dt>Plan starts</dt><dd id="summary-start">After account verification</dd></div>
             </dl>
             <label class="signup-consent">
@@ -201,7 +201,7 @@
         </section>
 
         <section id="signup-success" class="signup-success" role="status" aria-live="polite" hidden>
-          <div class="signup-success-mark" aria-hidden="true">âœ“</div>
+          <div class="signup-success-mark" aria-hidden="true">✓</div>
           <h2 tabindex="-1">Verify your account</h2>
           <p id="signup-success-message"></p>
           <a id="signup-sign-in-link" class="button button-primary" href="#" hidden>Continue to dorm sign-in</a>

@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en" class="df-loading-lock">
   <head>
     <meta charset="utf-8">
@@ -9,9 +9,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kantumruy+Pro:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <script>(function(){try{var raw=localStorage.getItem("dormfix.user");if(!raw){return;}var u=JSON.parse(raw);if(!u){return;}var k="dormfix.theme.account."+(u.dormSlug||u.dormId||"platform")+"."+(u.role||"user")+"."+(u.id!=null?String(u.id):String(u.login||u.email||u.name||"default").toLowerCase());var m=localStorage.getItem(k)||"light";var r=m==="system"?(matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):(m==="dark"?"dark":"light");document.documentElement.dataset.themeMode=m;document.documentElement.dataset.theme=r;}catch(e){}})();</script>
-    <link rel="stylesheet" href="./css/tokens.css?v=27">
-    <link rel="stylesheet" href="./css/components.css?v=27">
-    <link rel="stylesheet" href="./css/pages.css?v=27">
+    <link rel="stylesheet" href="./css/tokens.css?v=28">
+    <link rel="stylesheet" href="./css/components.css?v=28">
+    <link rel="stylesheet" href="./css/pages.css?v=28">
     <link rel="icon" type="image/svg+xml" href="./assets/dormfix-logo.svg">
     <script type="module" src="./js/theme-manager.js?v=25"></script>
     <script type="module" src="./js/page-loader.js?v=25"></script>
@@ -133,12 +133,12 @@
             </div>
 
             <div class="df-kv-grid" id="settings-profile-summary">
-              <div class="df-kv-item"><span>Full name</span><strong id="sp-name">â€”</strong></div>
-              <div class="df-kv-item"><span>Role</span><strong id="sp-role">â€”</strong></div>
-              <div class="df-kv-item" id="sp-room-wrap" hidden><span>Room number</span><strong id="sp-room">â€”</strong></div>
-              <div class="df-kv-item" id="sp-phone-wrap" hidden><span>Phone number</span><strong id="sp-phone">â€”</strong></div>
-              <div class="df-kv-item" id="sp-email-wrap" hidden><span>Email / Login</span><strong id="sp-email">â€”</strong></div>
-              <div class="df-kv-item" id="sp-dorm-wrap" hidden><span>Workspace</span><strong id="sp-dorm">â€”</strong></div>
+              <div class="df-kv-item"><span>Full name</span><strong id="sp-name">—</strong></div>
+              <div class="df-kv-item"><span>Role</span><strong id="sp-role">—</strong></div>
+              <div class="df-kv-item" id="sp-room-wrap" hidden><span>Room number</span><strong id="sp-room">—</strong></div>
+              <div class="df-kv-item" id="sp-phone-wrap" hidden><span>Phone number</span><strong id="sp-phone">—</strong></div>
+              <div class="df-kv-item" id="sp-email-wrap" hidden><span>Email / Login</span><strong id="sp-email">—</strong></div>
+              <div class="df-kv-item" id="sp-dorm-wrap" hidden><span>Workspace</span><strong id="sp-dorm">—</strong></div>
             </div>
 
             <div id="student-profile-editor" hidden>
@@ -179,21 +179,21 @@
                   <label for="sec-current-password">Current password</label>
                   <div class="df-password-wrap">
                     <input id="sec-current-password" name="currentPassword" type="password" autocomplete="current-password" required>
-                    <button type="button" class="df-password-toggle" data-toggle-pw="sec-current-password" aria-label="Show password">ðŸ‘</button>
+                    <button type="button" class="df-password-toggle" data-toggle-pw="sec-current-password" aria-label="Show password">👁</button>
                   </div>
                 </div>
                 <div class="form-field">
                   <label for="sec-new-password">New password</label>
                   <div class="df-password-wrap">
                     <input id="sec-new-password" name="newPassword" type="password" minlength="12" maxlength="72" autocomplete="new-password" required>
-                    <button type="button" class="df-password-toggle" data-toggle-pw="sec-new-password" aria-label="Show password">ðŸ‘</button>
+                    <button type="button" class="df-password-toggle" data-toggle-pw="sec-new-password" aria-label="Show password">👁</button>
                   </div>
                 </div>
                 <div class="form-field">
                   <label for="sec-confirm-password">Confirm new password</label>
                   <div class="df-password-wrap">
                     <input id="sec-confirm-password" name="confirmPassword" type="password" minlength="12" maxlength="72" autocomplete="new-password" required>
-                    <button type="button" class="df-password-toggle" data-toggle-pw="sec-confirm-password" aria-label="Show password">ðŸ‘</button>
+                    <button type="button" class="df-password-toggle" data-toggle-pw="sec-confirm-password" aria-label="Show password">👁</button>
                   </div>
                 </div>
                 <p class="form-help" style="margin:0">Use at least 12 characters (maximum 72 characters).</p>
@@ -219,9 +219,9 @@
             <div style="margin-bottom: 20px;">
               <label style="display: block; margin-bottom: 10px;">Theme</label>
               <div class="df-option-grid" id="theme-options">
-                <button type="button" class="df-option-card" data-theme-choice="light">â˜€ Light</button>
-                <button type="button" class="df-option-card" data-theme-choice="dark">â˜¾ Dark</button>
-                <button type="button" class="df-option-card" data-theme-choice="system">â— System</button>
+                <button type="button" class="df-option-card" data-theme-choice="light">☀ Light</button>
+                <button type="button" class="df-option-card" data-theme-choice="dark">☾ Dark</button>
+                <button type="button" class="df-option-card" data-theme-choice="system">◐ System</button>
               </div>
             </div>
 
@@ -247,7 +247,7 @@
               </button>
               <button type="button" class="df-option-card" data-lang-choice="km">
                 <span class="df-flag" aria-hidden="true"><svg class="df-flag-svg" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" rx="2" fill="#032EA1"/><rect y="3.5" width="24" height="9" fill="#E00025"/><path d="M7.5 11h9v-1.2h-1V8.2l-1-1V6.3L13.5 5v1.3l-1-1V4.5L12 3.8l-.5.7v.8l-1 1V5l-1 1.3v.9l-1 1v1.6h-1V11Z" fill="#fff"/></svg></span>
-                <span>Khmer (ážáŸ’áž˜áŸ‚ážš)</span>
+                <span>Khmer (ខ្មែរ)</span>
               </button>
             </div>
           </section>
@@ -470,7 +470,7 @@
                 </details>
                 <details>
                   <summary>How do I switch between English and Khmer?</summary>
-                  <p>Use the flag button in the top-right corner of the navbar or open the <strong>Language</strong> tab here to switch between English and áž—áž¶ážŸáž¶ážáŸ’áž˜áŸ‚ážš at any time.</p>
+                  <p>Use the flag button in the top-right corner of the navbar or open the <strong>Language</strong> tab here to switch between English and ភាសាខ្មែរ at any time.</p>
                 </details>
                 <details>
                   <summary>Does Dark Mode affect other accounts?</summary>

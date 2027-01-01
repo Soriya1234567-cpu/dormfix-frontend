@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en" class="df-loading-lock">
   <head>
     <meta charset="utf-8">
@@ -9,13 +9,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kantumruy+Pro:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <script>(function(){try{var raw=localStorage.getItem("dormfix.user");if(!raw){return;}var u=JSON.parse(raw);if(!u){return;}var k="dormfix.theme.account."+(u.dormSlug||u.dormId||"platform")+"."+(u.role||"user")+"."+(u.id!=null?String(u.id):String(u.login||u.email||u.name||"default").toLowerCase());var m=localStorage.getItem(k)||"light";var r=m==="system"?(matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):(m==="dark"?"dark":"light");document.documentElement.dataset.themeMode=m;document.documentElement.dataset.theme=r;}catch(e){}})();</script>
-    <link rel="stylesheet" href="../css/tokens.css?v=27">
-    <link rel="stylesheet" href="../css/components.css?v=27">
-    <link rel="stylesheet" href="../css/pages.css?v=27">
+    <link rel="stylesheet" href="../css/tokens.css?v=28">
+    <link rel="stylesheet" href="../css/components.css?v=28">
+    <link rel="stylesheet" href="../css/pages.css?v=28">
     <link rel="icon" type="image/svg+xml" href="../assets/dormfix-logo.svg">
     <script type="module" src="../js/theme-manager.js?v=25"></script>
     <script type="module" src="../js/page-loader.js?v=25"></script>
-    <script type="module" src="../js/pages/platform-login.js?v=25"></script>
+    <script type="module" src="../js/pages/platform-login.js?v=27"></script>
     <script type="module" src="../js/ux.js?v=25"></script>
     <script type="module" src="../js/effects.js?v=25"></script>
   </head>
@@ -49,7 +49,7 @@
             <li><span aria-hidden="true">02</span> Plans and payment review</li>
             <li><span aria-hidden="true">03</span> Platform reports and usage</li>
           </ul>
-          <p class="platform-login-security"><span aria-hidden="true">â—</span> Restricted access for authorized platform administrators</p>
+          <p class="platform-login-security"><span aria-hidden="true">●</span> Restricted access for authorized platform administrators</p>
         </section>
         <section class="content-card platform-login-card" aria-labelledby="platform-login-card-title">
           <div class="platform-login-card-heading">
@@ -66,7 +66,7 @@
             <button id="platform-sign-in" class="button button-primary platform-sign-in" type="submit">
               <span class="platform-sign-in-label">Sign in to platform</span>
               <span class="platform-sign-in-spinner" aria-hidden="true"></span>
-              <span class="platform-sign-in-arrow" aria-hidden="true">â†’</span>
+              <span class="platform-sign-in-arrow" aria-hidden="true">→</span>
             </button>
           </form>
           <p class="platform-login-card-footer">Looking for your dorm workspace? <a href="../login.html?dorm=demo-dorm">Dorm manager sign in</a></p>

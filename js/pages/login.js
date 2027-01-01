@@ -166,7 +166,7 @@ form.addEventListener("submit", async (event) => {
       login: loginInput.value.trim(),
       password: passwordInput.value
     };
-    if (explicitDormSlug) {
+    if (explicitDormSlug && explicitDormSlug !== "demo-dorm") {
       payload.dormSlug = explicitDormSlug;
     }
     const result = await apiRequest("/auth/login", {

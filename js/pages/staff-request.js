@@ -263,8 +263,11 @@ function withProfile(person) {
 function selectTechnician(id) {
   document.querySelector("#technician-select").value = String(id);
   document.querySelector("#technician-error").textContent = "";
-  document.querySelectorAll(".tech-card input").forEach((input) => {
-    input.checked = input.value === String(id);
+  document.querySelectorAll(".tech-card").forEach((card) => {
+    const input = card.querySelector("input");
+    const checked = input && input.value === String(id);
+    if (input) input.checked = checked;
+    card.classList.toggle("is-selected", Boolean(checked));
   });
 }
 
@@ -285,8 +288,7 @@ function createTechnicianCard(technician) {
   const state = textElement("span", `tech-state ${free ? "is-free" : "is-busy"}`, "");
   state.append(textElement("span", "", free ? "Free" : "Busy"));
   if (!free) state.append(textElement("b", "", technician.activeRequestCount));
-  copy.append(state);
-  card.append(input, createAvatar(technician), copy);
+  card.append(input, createAvatar(technician), copy, state);
   return card;
 }
 

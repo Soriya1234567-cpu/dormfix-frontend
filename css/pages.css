@@ -982,10 +982,19 @@ body.platform-auth-page { min-height: 100vh; display: flex; flex-direction: colu
 .action-label { font-size: 12.5px; font-weight: 700; color: var(--ink); }
 .action-help { font-size: 12.5px; color: var(--muted); }
 .priority-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.tech-cards { display: grid; gap: 8px; }
-.tech-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--surface-2); cursor: pointer; text-align: left; width: 100%; transition: all var(--t-fast); }
+.tech-cards { display: grid; gap: 10px; }
+.tech-card { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--surface-2); cursor: pointer; text-align: left; width: 100%; transition: border-color var(--t-fast), background var(--t-fast); }
 .tech-card:hover { border-color: var(--primary-border); background: var(--surface); }
-.tech-card[aria-checked="true"], .tech-card.is-selected { border-color: var(--primary); background: var(--primary-soft); }
+.tech-card[aria-checked="true"], .tech-card.is-selected, .tech-card:has(input:checked) { border-color: var(--primary); background: var(--primary-soft); }
+.tech-card input[type="radio"] { flex-shrink: 0; margin: 0; width: 16px; height: 16px; accent-color: var(--primary); }
+.tech-card .person-avatar, .tech-card .avatar-initial { flex-shrink: 0; }
+.tech-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.tech-copy strong { font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tech-copy small { font-size: 12.5px; color: var(--ink-muted, #64748b); line-height: 1.3; }
+.tech-state { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; line-height: 1.25; flex-shrink: 0; }
+.tech-state.is-free { background: #dcfce7; color: #15803d; }
+.tech-state.is-busy { background: #fef3c7; color: #b45309; }
+.tech-state b { font-weight: 700; }
 .cost-report-card { padding: 14px; border-radius: 11px; border: 1px solid var(--border); background: var(--surface-2); margin-bottom: 10px; }
 .cost-material-row { display: grid; grid-template-columns: 1fr 120px auto; gap: 8px; margin-bottom: 8px; }
 .cost-review-actions { display: flex; gap: 8px; margin-top: 10px; }

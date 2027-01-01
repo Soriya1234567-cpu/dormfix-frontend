@@ -31,8 +31,11 @@ export function renderRequestProgress(container, status) {
 
 export function renderRequestHeader(container, request) {
   container.replaceChildren();
+  const titleGroup = document.createElement("div");
+  titleGroup.className = "detail-title-group";
   const title = createTextElement("h1", "", request.code);
   const problemType = createTextElement("p", "detail-problem-type", `${formatProblemType(request.problemType)} repair`);
+  titleGroup.append(title, problemType);
   const badges = document.createElement("div");
   badges.className = "detail-badges";
   badges.append(createStatusBadge(request.status));
@@ -40,7 +43,7 @@ export function renderRequestHeader(container, request) {
   if (priority) {
     badges.append(priority);
   }
-  container.append(title, problemType, badges);
+  container.append(titleGroup, badges);
 }
 
 export function renderRequestFields(container, request, showStudent) {

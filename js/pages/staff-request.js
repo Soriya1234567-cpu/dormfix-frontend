@@ -1,4 +1,4 @@
-import { registerLoadTask } from "../page-loader.js?v=25";
+﻿import { registerLoadTask } from "../page-loader.js?v=25";
 import { apiRequest } from "../api.js?v=25";
 import { guardPage } from "../auth.js?v=25";
 import { initializeRequestChat } from "../chat.js?v=25";
@@ -12,7 +12,7 @@ import {
   renderRequestNow,
   renderRequestPhotos,
   renderRequestProgress
-} from "../request-view.js?v=25";
+} from "../request-view.js?v=27";
 
 const requestId = new URLSearchParams(window.location.search).get("id");
 const loading = document.querySelector("#request-loading");

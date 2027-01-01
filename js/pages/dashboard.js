@@ -1,4 +1,5 @@
 import { apiRequest } from "../api.js?v=25";
+import { createAvatar } from "../people.js?v=25";
 import { renderPipeline } from "./pipeline.js?v=25";
 import { renderDormMap } from "./dorm-map.js?v=25";
 import { guardPage } from "../auth.js?v=25";
@@ -52,10 +53,7 @@ function createTechnicianIdentity(technician) {
   }
   const identity = document.createElement("span");
   identity.className = "staff-technician-cell";
-  const avatar = document.createElement("span");
-  avatar.className = "avatar-initial staff-table-avatar";
-  avatar.setAttribute("aria-hidden", "true");
-  avatar.textContent = technician.name.trim().charAt(0).toUpperCase();
+  const avatar = createAvatar(technician, "staff-table-avatar");
   const name = createTextElement("span", "", technician.name);
   name.dataset.userContent = "true";
   identity.append(avatar, name);

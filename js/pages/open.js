@@ -1,4 +1,5 @@
 import { apiRequest } from "../api.js?v=25";
+import { createAvatar } from "../people.js?v=25";
 import { guardPage } from "../auth.js?v=25";
 import { animateCountUp, beginPageSyncLoad } from "../app-shell.js?v=25";
 import { getProblemCategories } from "../system-settings.js?v=25";
@@ -73,14 +74,9 @@ function createTechnicianSummary(technician) {
     return summary;
   }
 
-  const avatar = createTextElement(
-    "span",
-    "avatar-initial staff-card-avatar",
-    technician.name.trim().charAt(0).toUpperCase()
-  );
+  const avatar = createAvatar(technician, "staff-card-avatar");
   const technicianName = createTextElement("strong", "", technician.name);
   technicianName.dataset.userContent = "true";
-  avatar.setAttribute("aria-hidden", "true");
   summary.append(
     avatar,
     createTextElement("span", "open-request-technician-label", "Assigned technician"),

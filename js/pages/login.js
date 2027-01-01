@@ -17,7 +17,8 @@ const formMessage = document.querySelector("#form-message");
 const dormLoading = document.querySelector("#dorm-loading");
 const togglePassword = document.querySelector("#toggle-password");
 const search = new URLSearchParams(window.location.search);
-const dormSlug = search.get("dorm") || "demo-dorm";
+const explicitDormSlug = search.get("dorm");
+const dormSlug = explicitDormSlug || "demo-dorm";
 const paymentId = search.get("paymentId");
 const fieldErrors = {
   login: document.querySelector("#login-error"),
@@ -161,13 +162,16 @@ form.addEventListener("submit", async (event) => {
 
   setLoading(true);
   try {
+    const payload = {
+      login: loginInput.value.trim(),
+      password: passwordInput.value
+    };
+    if (explicitDormSlug) {
+      payload.dormSlug = explicitDormSlug;
+    }
     const result = await apiRequest("/auth/login", {
       method: "POST",
-      body: {
-        dormSlug,
-        login: loginInput.value.trim(),
-        password: passwordInput.value
-      },
+      body: payload,
       handleAuth: false
     });
     setSystemConfiguration(result.systemSettings, result.problemCategories);

@@ -235,7 +235,7 @@ function updateSummary() {
       : "Payment required";
     document.querySelector("#summary-start").textContent = "After payment approval";
     document.querySelector("#verify-consent-copy").textContent =
-      "I understand I must verify my email and submit a transaction receipt. The paid plan starts after DormFix approves the payment.";
+      "I understand I must submit a transaction receipt. The paid plan starts after DormFix approves the payment.";
   }
 }
 
@@ -345,10 +345,12 @@ form.addEventListener("submit", async (event) => {
       return;
     }
     const successHeading = successSection.querySelector("h2");
-    successHeading.textContent = "Check your email";
+    successHeading.textContent = "Your dorm is ready";
     document.querySelector("#signup-success-message").textContent = response.message
-      || `We sent a verification link to ${response.email}.`;
-    document.querySelector("#signup-sign-in-link").hidden = true;
+      || "Your dorm account is active. You can sign in now.";
+    const signInLink = document.querySelector("#signup-sign-in-link");
+    signInLink.href = dormLoginUrl;
+    signInLink.hidden = false;
     successSection.hidden = false;
     successSection.querySelector("h2").focus();
   } catch (error) {

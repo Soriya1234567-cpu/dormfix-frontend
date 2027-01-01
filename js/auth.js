@@ -19,18 +19,21 @@ export function homePath(role, mustChangePassword = false) {
 }
 
 export function loginPath(dormSlug, flags = {}) {
+  const slug = dormSlug || storedDormSlug();
   const params = new URLSearchParams({
-    dorm: dormSlug || storedDormSlug(),
+    ...(slug ? { dorm: slug } : {}),
     ...flags
   });
-  return `${APP_BASE_PATH}login.html?${params}`;
+  const query = params.toString();
+  return query ? `${APP_BASE_PATH}login.html?${query}` : `${APP_BASE_PATH}login.html`;
 }
 
 function storedDormSlug() {
   try {
-    return getUser()?.dormSlug || "demo-dorm";
+    const slug = getUser()?.dormSlug;
+    return slug && slug !== "demo-dorm" ? slug : "";
   } catch {
-    return "demo-dorm";
+    return "";
   }
 }
 

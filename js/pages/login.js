@@ -108,6 +108,12 @@ function setLoading(loading) {
 }
 
 async function loadDormBranding() {
+  if (!explicitDormSlug || explicitDormSlug === "demo-dorm") {
+    dormLoading.hidden = true;
+    tenantLoaded = true;
+    submitButton.disabled = false;
+    return;
+  }
   try {
     const branding = await apiRequest(
       `/dorms/${encodeURIComponent(dormSlug)}/branding`,

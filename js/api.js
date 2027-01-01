@@ -4,16 +4,19 @@ import { clearSession, getToken, getUser } from "./session.js?v=25";
 export { API_ORIGIN };
 
 function loginUrl(flag) {
-  let dormSlug = "demo-dorm";
+  let dormSlug = "";
   try {
-    dormSlug = getUser()?.dormSlug || dormSlug;
+    const slug = getUser()?.dormSlug;
+    dormSlug = slug && slug !== "demo-dorm" ? slug : "";
   } catch {
-    dormSlug = "demo-dorm";
+    dormSlug = "";
   }
-  return `${APP_BASE_PATH}login.html?${new URLSearchParams({
-    dorm: dormSlug,
+  const params = new URLSearchParams({
+    ...(dormSlug ? { dorm: dormSlug } : {}),
     ...(flag ? { [flag]: "1" } : {})
-  })}`;
+  });
+  const query = params.toString();
+  return query ? `${APP_BASE_PATH}login.html?${query}` : `${APP_BASE_PATH}login.html`;
 }
 
 export class ApiError extends Error {

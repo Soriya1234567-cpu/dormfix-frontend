@@ -1356,7 +1356,9 @@ async function loadPublicSystemConfig() {
         dormSlug = null;
       }
     }
-    dormSlug = dormSlug || "demo-dorm";
+    if (!dormSlug || dormSlug === "demo-dorm") {
+      return;
+    }
     const response = await fetch(
       `${API_BASE_URL}/auth/config?dorm=${encodeURIComponent(dormSlug)}`
     );

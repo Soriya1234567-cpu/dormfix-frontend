@@ -346,7 +346,8 @@ body.df-loading-lock {
   overflow: hidden !important;
 }
 
-html.df-skip-splash .df-page-splash {
+html.df-skip-splash .df-page-splash,
+body:is(.staff-page, .student-page, .platform-admin-page, .settings-page) .df-page-splash {
   display: none !important;
 }
 

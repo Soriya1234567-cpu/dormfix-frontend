@@ -158,6 +158,62 @@ export function openLogoutConfirmation(onConfirm) {
   }
 }
 
+export function openConfirmDialog({ title, body, confirmText = "Confirm", danger = false, onConfirm }) {
+  const modal = document.createElement("dialog");
+  modal.className = "df-modal";
+
+  const header = document.createElement("div");
+  header.className = "df-modal-header";
+  const h2 = document.createElement("h2");
+  h2.textContent = title || "Confirm action";
+  const closeBtn = document.createElement("button");
+  closeBtn.type = "button";
+  closeBtn.className = "df-modal-close";
+  closeBtn.setAttribute("aria-label", "Close");
+  closeBtn.innerHTML = "&times;";
+  header.append(h2, closeBtn);
+
+  const bodyEl = document.createElement("div");
+  bodyEl.className = "df-modal-body";
+  bodyEl.textContent = body || "Are you sure?";
+
+  const footer = document.createElement("div");
+  footer.className = "df-modal-footer";
+  const cancelBtn = document.createElement("button");
+  cancelBtn.type = "button";
+  cancelBtn.className = "button button-secondary";
+  cancelBtn.textContent = "Cancel";
+  const confirmBtn = document.createElement("button");
+  confirmBtn.type = "button";
+  confirmBtn.className = `button ${danger ? "button-danger" : "button-primary"}`;
+  confirmBtn.textContent = confirmText;
+  footer.append(cancelBtn, confirmBtn);
+
+  modal.append(header, bodyEl, footer);
+  document.body.append(modal);
+
+  const cleanup = () => {
+    if (modal.open) modal.close();
+    modal.remove();
+  };
+  closeBtn.addEventListener("click", cleanup);
+  cancelBtn.addEventListener("click", cleanup);
+  modal.addEventListener("cancel", (e) => { e.preventDefault(); cleanup(); });
+  confirmBtn.addEventListener("click", () => {
+    cleanup();
+    if (typeof onConfirm === "function") onConfirm();
+  });
+
+  if (typeof modal.showModal === "function") {
+    modal.showModal();
+  } else if (window.confirm(body || title || "Are you sure?")) {
+    cleanup();
+    if (typeof onConfirm === "function") onConfirm();
+  } else {
+    cleanup();
+  }
+}
+
 function enhancePlatformNavIcons(nav) {
   if (!document.body.classList.contains("platform-admin-page")) return;
   const iconMap = {
@@ -386,7 +442,7 @@ async function hydratePlatformBellBadge() {
 function setupSidebarAndTopbar() {
   const header = document.querySelector("body > header.app-bar");
   const nav = document.querySelector("body > nav.app-nav");
-  if (!header || !nav) return;
+  if (!header || !nav || document.body.classList.contains("has-app-shell")) return;
 
   document.body.classList.add("has-app-shell");
 

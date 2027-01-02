@@ -2,7 +2,7 @@ import { apiRequest } from "../api.js?v=25";
 import { clearSession, getToken, getUser } from "../session.js?v=25";
 import { createDormLoginUrl } from "../tenant-url.js?v=25";
 import { initializeLanguageSupport, translateText } from "../i18n.js?v=25";
-import { animateCountUp, beginPageSyncLoad } from "../app-shell.js?v=25";
+import { animateCountUp, beginPageSyncLoad } from "../app-shell.js?v=32";
 
 initializeLanguageSupport();
 

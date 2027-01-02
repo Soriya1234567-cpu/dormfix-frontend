@@ -7,7 +7,7 @@ import { initBrandingEditor } from "../branding-editor.js?v=25";
 import { setUserDetails } from "../ui.js?v=25";
 import { getLanguage } from "../i18n.js?v=25";
 import { applyTheme, getSavedTheme } from "../theme-manager.js?v=25";
-import { openLogoutConfirmation } from "../app-shell.js?v=25";
+import { openLogoutConfirmation } from "../app-shell.js?v=32";
 
 const navHost = document.querySelector("#settings-role-nav");
 

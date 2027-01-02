@@ -1,7 +1,7 @@
 import { apiRequest } from "../api.js?v=25";
 import { clearSession, getUser } from "../session.js?v=25";
 import { initializeLanguageSupport } from "../i18n.js?v=25";
-import { beginPageSyncLoad, showConfirmModal } from "../app-shell.js?v=31";
+import { beginPageSyncLoad, openConfirmDialog } from "../app-shell.js?v=32";
 import { formatDate } from "../ui.js?v=25";
 
 initializeLanguageSupport();
@@ -130,18 +130,13 @@ function createMessageCard(msg) {
   deleteBtn.className = "button button-danger button-sm";
   deleteBtn.textContent = "Delete";
   deleteBtn.addEventListener("click", () => {
-    const runDelete = () => deleteMessage(msg.id, deleteBtn);
-    if (typeof showConfirmModal === "function") {
-      showConfirmModal({
-        title: "Delete message?",
-        body: `Permanently delete "${msg.subject}" from ${msg.name}? This cannot be undone.`,
-        confirmText: "Delete message",
-        danger: true,
-        onConfirm: runDelete
-      });
-    } else if (window.confirm(`Delete "${msg.subject}" from ${msg.name}?`)) {
-      runDelete();
-    }
+    openConfirmDialog({
+      title: "Delete message?",
+      body: `Permanently delete "${msg.subject}" from ${msg.name}? This cannot be undone.`,
+      confirmText: "Delete message",
+      danger: true,
+      onConfirm: () => deleteMessage(msg.id, deleteBtn)
+    });
   });
   actions.append(deleteBtn);
 

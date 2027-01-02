@@ -1,7 +1,7 @@
 import { apiRequest } from "../api.js?v=25";
 import { clearSession, getUser } from "../session.js?v=25";
 import { initializeLanguageSupport } from "../i18n.js?v=25";
-import { beginPageSyncLoad, openConfirmDialog } from "../app-shell.js?v=32";
+import { beginPageSyncLoad, openConfirmDialog } from "../app-shell.js?v=33";
 import { formatDate } from "../ui.js?v=25";
 
 initializeLanguageSupport();

@@ -1,4 +1,4 @@
-import { registerLoadTask } from "../page-loader.js?v=25";
+import { registerLoadTask } from "../page-loader.js?v=33";
 import { apiRequest } from "../api.js?v=25";
 import { API_BASE_URL } from "../config.js?v=25";
 import { downloadBrandedKhqrPng, parseKhqrHeaders } from "../khqr-card.js?v=25";

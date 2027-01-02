@@ -5,9 +5,22 @@
 const pendingTasks = new Set();
 let hasExplicitTasks = false;
 let domReady = document.readyState !== "loading";
-let dismissed = false;
+let dismissed = document.documentElement.classList.contains("df-skip-splash");
 let maxTimer = null;
 let autoReleaseTimer = null;
+
+if (dismissed) {
+  document.documentElement.classList.remove("df-loading-lock");
+  const removeSkipSplash = () => {
+    const splash = document.getElementById("df-page-splash");
+    if (splash && splash.parentNode) splash.remove();
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", removeSkipSplash, { once: true });
+  } else {
+    removeSkipSplash();
+  }
+}
 
 function getSplash() {
   return document.getElementById("df-page-splash");

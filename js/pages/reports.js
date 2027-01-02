@@ -1,6 +1,6 @@
 import { apiRequest } from "../api.js?v=25";
 import { guardPage } from "../auth.js?v=25";
-import { beginPageSyncLoad } from "../app-shell.js?v=25";
+import { beginPageSyncLoad } from "../app-shell.js?v=33";
 import {
   createStatusBadge,
   createTextElement,

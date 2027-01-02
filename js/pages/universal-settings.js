@@ -1,4 +1,4 @@
-import { registerLoadTask } from "../page-loader.js?v=25";
+import { registerLoadTask } from "../page-loader.js?v=33";
 import { apiRequest, fetchPrivateImage } from "../api.js?v=25";
 import { guardPage, logout } from "../auth.js?v=25";
 import { clearSession, getToken, getUser, saveSession, saveUser } from "../session.js?v=25";
@@ -7,7 +7,7 @@ import { initBrandingEditor } from "../branding-editor.js?v=25";
 import { setUserDetails } from "../ui.js?v=25";
 import { getLanguage } from "../i18n.js?v=25";
 import { applyTheme, getSavedTheme } from "../theme-manager.js?v=25";
-import { openLogoutConfirmation } from "../app-shell.js?v=32";
+import { openLogoutConfirmation } from "../app-shell.js?v=33";
 
 const navHost = document.querySelector("#settings-role-nav");
 

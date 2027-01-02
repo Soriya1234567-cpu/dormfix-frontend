@@ -1,4 +1,4 @@
-import { registerLoadTask } from "../page-loader.js?v=25";
+import { registerLoadTask } from "../page-loader.js?v=33";
 import { apiRequest } from "../api.js?v=25";
 import { bindCopyUrl, createDormLoginUrl } from "../tenant-url.js?v=25";
 import { initializePageMotion } from "../ui.js?v=25";

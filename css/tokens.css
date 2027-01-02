@@ -346,6 +346,10 @@ body.df-loading-lock {
   overflow: hidden !important;
 }
 
+html.df-skip-splash .df-page-splash {
+  display: none !important;
+}
+
 .df-page-splash {
   position: fixed;
   inset: 0;

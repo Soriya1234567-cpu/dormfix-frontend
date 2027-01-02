@@ -1,9 +1,9 @@
-import { registerLoadTask } from "../page-loader.js?v=25";
+import { registerLoadTask } from "../page-loader.js?v=33";
 import { API_BASE_URL } from "../config.js?v=25";
 import { apiRequest } from "../api.js?v=25";
 import { clearSession, getToken, getUser } from "../session.js?v=25";
 import { initializeLanguageSupport } from "../i18n.js?v=25";
-import { animateCountUp } from "../app-shell.js?v=32";
+import { animateCountUp } from "../app-shell.js?v=33";
 
 initializeLanguageSupport();
 

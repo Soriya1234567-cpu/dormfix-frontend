@@ -1,4 +1,4 @@
-import { registerLoadTask } from "../page-loader.js?v=25";
+import { registerLoadTask } from "../page-loader.js?v=33";
 import { apiRequest } from "../api.js?v=25";
 import { guardPage } from "../auth.js?v=25";
 import { getProblemCategories, getSystemSettings } from "../system-settings.js?v=25";

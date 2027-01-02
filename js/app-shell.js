@@ -5,7 +5,7 @@
    - Safe SVG Logo Fallback (never displays broken image icons) */
 import { applyTheme, getSavedTheme, resolveTheme } from "./theme-manager.js?v=25";
 import { API_ORIGIN } from "./config.js?v=25";
-import { registerLoadTask } from "./page-loader.js?v=25";
+import { registerLoadTask } from "./page-loader.js?v=33";
 import { initializeHelpers } from "./help.js?v=25";
 import { translateText } from "./i18n.js?v=25";
 
@@ -506,6 +506,15 @@ function setupSidebarAndTopbar() {
   }
 
   nav.replaceChildren(sidebarBrand, scrollWrap, footer);
+
+  /* Mark sidebar feature switches so the next workspace page skips the full-screen splash */
+  nav.addEventListener("click", (event) => {
+    const link = event.target.closest("a[href]");
+    if (!link || link.classList.contains("df-sidebar-brand") || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    try {
+      window.sessionStorage.setItem("dormfix.sidebarNav", String(Date.now()));
+    } catch { /* ignore storage errors */ }
+  });
 
   /* Keep dynamically appended links (like manager billing link in ui.js) inside scrollWrap */
   const navObserver = new MutationObserver((mutations) => {

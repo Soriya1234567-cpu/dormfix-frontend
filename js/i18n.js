@@ -1,4 +1,4 @@
-import { registerLoadTask } from "./page-loader.js?v=25";
+import { registerLoadTask } from "./page-loader.js?v=33";
 import { API_BASE_URL } from "./config.js?v=25";
 import { extraTranslations } from "./i18n-km.js?v=25";
 import { getUser } from "./session.js?v=25";

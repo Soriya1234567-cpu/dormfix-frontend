@@ -3,7 +3,7 @@ import { API_BASE_URL } from "../config.js?v=25";
 import { downloadBrandedKhqrPng, parseKhqrHeaders } from "../khqr-card.js?v=25";
 import { getToken } from "../session.js?v=25";
 import { guardPage, logout } from "../auth.js?v=25";
-import { beginPageSyncLoad } from "../app-shell.js?v=25";
+import { beginPageSyncLoad } from "../app-shell.js?v=33";
 import { setUserDetails } from "../ui.js?v=25";
 import { translateText } from "../i18n.js?v=25";
 

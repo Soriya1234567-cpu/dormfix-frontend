@@ -1,7 +1,7 @@
 import { apiRequest } from "../api.js?v=25";
 import { createAvatar } from "../people.js?v=25";
 import { guardPage } from "../auth.js?v=25";
-import { animateCountUp, beginPageSyncLoad } from "../app-shell.js?v=25";
+import { animateCountUp, beginPageSyncLoad } from "../app-shell.js?v=33";
 import { getProblemCategories } from "../system-settings.js?v=25";
 import {
   matchesAssignment,

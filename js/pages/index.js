@@ -1,4 +1,4 @@
-import { registerLoadTask } from "../page-loader.js?v=25";
+import { registerLoadTask } from "../page-loader.js?v=33";
 import { apiRequest } from "../api.js?v=25";
 import { APP_BASE_PATH } from "../config.js?v=25";
 import { redirectSignedInUser } from "../auth.js?v=25";

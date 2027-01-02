@@ -4,6 +4,7 @@
    - Universal Settings pinned in sidebar footer + Logout Confirmation Modal
    - Safe SVG Logo Fallback (never displays broken image icons) */
 import { applyTheme, getSavedTheme, resolveTheme } from "./theme-manager.js?v=25";
+import { API_ORIGIN } from "./config.js?v=25";
 import { registerLoadTask } from "./page-loader.js?v=25";
 import { initializeHelpers } from "./help.js?v=25";
 import { translateText } from "./i18n.js?v=25";
@@ -21,6 +22,7 @@ const ICONS = {
   chevron: '<path d="m6 9 6 6 6-6"/>',
   building: '<path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M9 7h2M9 11h2M9 15h2M16 11h4v10M2 21h20"/>',
   creditCard: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
   chart: '<path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/>',
   layers: '<path d="m12 2 9 5-9 5-9-5 9-5Zm-9 10 9 5 9-5M3 17l9 5 9-5"/>',
   logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/>',
@@ -161,6 +163,7 @@ function enhancePlatformNavIcons(nav) {
   const iconMap = {
     "dorms.html": ICONS.building,
     "payments.html": ICONS.creditCard,
+    "messages.html": ICONS.mail,
     "reports.html": ICONS.chart,
     "plans.html": ICONS.layers
   };
@@ -369,10 +372,7 @@ async function hydratePlatformBellBadge() {
     const user = rawUser ? JSON.parse(rawUser) : null;
     if (!token || !user || user.role !== "platform_admin") return;
 
-    const protocol = window.location.protocol === "https:" ? "https:" : "http:";
-    const apiOrigin = document.querySelector('meta[name="dormfix-api"]')?.content
-      || `${protocol}//${window.location.hostname}:3000`;
-    const res = await fetch(`${apiOrigin}/api/platform/dashboard`, {
+    const res = await fetch(`${API_ORIGIN}/api/platform/dashboard`, {
       headers: { Authorization: `Bearer ${token}` }
     });
     if (!res.ok) return;

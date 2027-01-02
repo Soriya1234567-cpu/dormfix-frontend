@@ -49,6 +49,7 @@ function buildRoleSidebarLinks(role) {
       items: [
         { href: "./platform/dorms.html", label: "Dorms & dashboard", icon: '<path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M9 7h2M9 11h2M9 15h2M16 11h4v10M2 21h20"/>' },
         { href: "./platform/payments.html", label: "Payment review", icon: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>' },
+        { href: "./platform/messages.html", label: "Messages", icon: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>' },
         { href: "./platform/reports.html", label: "Reports", icon: '<path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/>' },
         { href: "./platform/plans.html", label: "Plans & prices", icon: '<path d="m12 2 9 5-9 5-9-5 9-5Zm-9 10 9 5 9-5M3 17l9 5 9-5"/>' }
       ]

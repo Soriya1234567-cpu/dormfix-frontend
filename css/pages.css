@@ -1015,6 +1015,33 @@ body.platform-auth-page { min-height: 100vh; display: flex; flex-direction: colu
 .chip { padding: 6px 11px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); color: var(--ink-2); font-size: 12.5px; font-weight: 500; cursor: pointer; transition: all var(--t-fast); }
 .chip:hover { border-color: var(--primary-border); background: var(--surface); color: var(--ink); }
 .chip.is-active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-dark); font-weight: 600; }
+
+/* Platform Contact Messages Inbox */
+.platform-message-list { display: grid; gap: 14px; }
+.platform-message-card { padding: 20px; display: grid; gap: 14px; }
+.platform-message-card.is-unread { border-left: 4px solid var(--primary); }
+.platform-message-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.platform-message-title { display: grid; gap: 4px; min-width: 0; }
+.platform-message-title h2 { font-size: 16px; font-weight: 700; color: var(--ink); margin: 0; }
+.platform-message-meta { font-size: 12.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.platform-message-meta strong { color: var(--ink-2); font-weight: 600; }
+.platform-message-meta a { color: var(--primary); text-decoration: none; font-weight: 500; }
+.platform-message-meta a:hover { text-decoration: underline; }
+.platform-msg-badge { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; flex-shrink: 0; }
+.platform-msg-badge.is-unread { background: var(--primary-soft); color: var(--primary-dark); border: 1px solid var(--primary-border); }
+.platform-msg-badge.is-read { background: var(--surface-2); color: var(--ink-2); border: 1px solid var(--border); }
+.platform-msg-badge.is-resolved { background: var(--success-bg); color: var(--success); border: 1px solid var(--success-border); }
+.platform-message-body { margin: 0; padding: 14px 16px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); color: var(--ink); font-size: 14px; line-height: 1.6; white-space: pre-wrap; }
+.platform-message-note { display: flex; align-items: flex-end; gap: 10px; }
+.platform-message-note textarea { flex: 1; min-height: 52px; resize: vertical; }
+.platform-message-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border); }
+.platform-message-actions .button-danger { margin-left: auto; }
+.tab-count { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; margin-left: 6px; border-radius: 999px; background: var(--surface-hover); color: var(--ink-2); font-size: 11.5px; font-weight: 700; }
+.df-section-tab.is-active .tab-count { background: rgba(255, 255, 255, 0.24); color: inherit; }
+@media (max-width: 640px) {
+  .platform-message-note { flex-direction: column; align-items: stretch; }
+  .platform-message-actions .button-danger { margin-left: 0; }
+}
 .cost-report-card { padding: 14px; border-radius: 11px; border: 1px solid var(--border); background: var(--surface-2); margin-bottom: 10px; }
 .cost-material-row { display: grid; grid-template-columns: 1fr 120px auto; gap: 8px; margin-bottom: 8px; }
 .cost-review-actions { display: flex; gap: 8px; margin-top: 10px; }
